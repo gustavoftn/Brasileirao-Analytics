@@ -2,40 +2,72 @@
    Responsividade — tablets e celulares
    ========================================================================== */
 
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .grid--kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1180px) {
   .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid--overview > :last-child { grid-column: 1 / -1; }
 }
 
-@media (max-width: 920px) {
+/* Menu lateral vira barra superior com as seções em pílulas */
+@media (max-width: 980px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar-wrap { position: static; height: auto; padding: 10px 10px 0; }
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand season" "nav nav" "foot foot";
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 22px;
+    overflow: visible;
+  }
+  .brand { grid-area: brand; border: 0; padding: 0 4px; margin: 0; }
+  .season-picker { grid-area: season; padding: 6px 8px; }
+  .season-picker__ico { width: 30px; height: 30px; }
+  .sidebar__label { display: none; }
+  .tabs { grid-area: nav; min-width: 0; }
+  .tabs__inner { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 4px; }
+  .tabs__inner::-webkit-scrollbar { display: none; }
+  .tab { width: auto; flex: none; min-height: 38px; border-radius: 999px; padding: 6px 14px; }
+  .tab .icon { width: 15px; height: 15px; }
+  .sidebar__foot { grid-area: foot; margin: 0; padding: 0; }
+  .sync { padding: 6px 12px; border-radius: 999px; }
+
+  .topbar { position: static; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .grid--2 { grid-template-columns: minmax(0, 1fr); }
-  .sync__text { display: none; }
-  .sync { padding: 8px; }
-  .season-picker__label { display: none; }
   .hero__progress { flex: 1 1 100%; }
 }
 
 @media (max-width: 720px) {
-  :root { --topbar-h: 56px; }
+  :root { --topbar-h: 64px; }
   body { font-size: 13.5px; }
   .topbar__inner { padding: 0 14px; gap: 10px; }
+  .page-title { font-size: 22px; }
+  .date-chip { display: none; }
+  .sidebar { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand foot season" "nav nav nav"; }
+  .sync { padding: 0; border: 0; background: none; }
+  .sync .sync__text { display: none; }
+  .brand__mark svg { width: 34px; height: 34px; }
   .brand__text span { display: none; }
-  .brand__text strong { font-size: 19px; }
-  .brand__mark svg { width: 32px; height: 32px; }
-  .tabs__inner { padding: 0 6px; }
-  .tab { padding: 12px 10px; }
-  .main { padding: 16px 12px; }
-  .footer p { padding: 16px 14px; }
-  .banner__inner { padding: 10px 14px; flex-wrap: wrap; }
+  .main { padding: 4px 12px 28px; }
+  .footer p { padding: 4px 14px 24px; }
+  .banner { padding: 0 12px; }
+  .banner__inner { flex-wrap: wrap; }
 
-  .view-title { font-size: 26px; }
-  .hero { padding: 18px; }
-  .hero__title { font-size: 30px; }
-  .hero__logo { width: 48px; height: 48px; }
-  .kpi__value { font-size: 28px; }
-  .card { padding: 14px; }
+  .view-title { font-size: 28px; }
+  .hero.card { padding: 22px 18px 18px; border-radius: 28px; gap: 18px; }
+  .hero__title { font-size: 34px; }
+  .hero__logo { width: 56px; height: 56px; padding: 8px; border-radius: 18px; }
+  .kpi__value { font-size: 26px; }
+  .card { padding: 16px; border-radius: 20px; }
   .card--flush { padding: 0; }
+  .kpi { padding: 14px; }
+  .kpi__label { font-size: 12.5px; gap: 8px; }
+  .kpi__label .icon { width: 30px; height: 30px; padding: 7px; }
 
   .grid--kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .grid--3 { grid-template-columns: minmax(0, 1fr); }
@@ -48,34 +80,35 @@
   .hide-sm { display: none; }
   .standings { font-size: 13px; }
   .standings th, .standings td { padding: 8px 5px; }
-  .standings .col-pos { width: 36px; padding-left: 8px; }
+  .standings .col-pos { width: 38px; padding-left: 10px; }
   .standings .col-team { min-width: 0; position: sticky; left: 0; z-index: 1; background: var(--surface); }
-  .standings th.col-team { background: var(--surface-2); z-index: 2; }
-  .standings .zone-g4 .col-team { background: var(--zone-g4); }
-  .standings .zone-g6 .col-team { background: var(--zone-g6); }
-  .standings .zone-z4 .col-team { background: var(--zone-z4); }
+  .standings th.col-team { z-index: 2; }
+  .standings .zone-g4 .col-team { background: linear-gradient(var(--zone-g4), var(--zone-g4)), var(--surface); }
+  .standings .zone-g6 .col-team { background: linear-gradient(var(--zone-g6), var(--zone-g6)), var(--surface); }
+  .standings .zone-z4 .col-team { background: linear-gradient(var(--zone-z4), var(--zone-z4)), var(--surface); }
+  .pos { width: 24px; height: 24px; border-radius: 8px; }
   .team-cell__name { display: none; }
   .team-cell__abbr { display: inline; }
-  .form { width: 18px; height: 18px; font-size: 9px; }
+  .form { width: 18px; height: 18px; font-size: 9px; border-radius: 6px; }
 
   .filters { gap: 10px; }
   .filters .field, .filters__round { flex: 1 1 100%; }
   .filters .btn { width: 100%; }
 
-  .match__score { font-size: 24px; min-width: 60px; }
+  .match__score { font-size: 24px; min-width: 62px; padding: 2px 8px; }
   .match__team { font-size: 13px; gap: 8px; }
 
   .modal { padding: 0; align-items: end; }
-  .modal__dialog { width: 100%; max-height: 92vh; border-radius: 18px 18px 0 0; }
-  .modal__content { padding: 18px 16px 24px; }
-  .md__result { font-size: 40px; }
+  .modal__dialog { width: 100%; max-height: 92vh; border-radius: 26px 26px 0 0; }
+  .modal__content { padding: 20px 16px 24px; }
+  .md__result { font-size: 42px; }
   .md__team strong { font-size: 14px; }
   .logo--xl { width: 48px; height: 48px; }
   .info-grid { grid-template-columns: minmax(0, 1fr); }
 
   .cmp-pickers { grid-template-columns: 1fr auto 1fr; gap: 8px; }
-  .cmp-team__name { font-size: 18px; }
-  .cmp-vs { font-size: 18px; }
+  .cmp-team__name { font-size: 19px; }
+  .cmp-vs { width: 34px; height: 34px; font-size: 12px; }
   .cmp-head { gap: 8px; }
   .cmp-row { grid-template-columns: 44px 1fr 92px 1fr 44px; gap: 6px; }
   .cmp-row__label { font-size: 11px; }
