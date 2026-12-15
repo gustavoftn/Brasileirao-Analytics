@@ -22,6 +22,8 @@
 
     /* ---------- Inicialização ---------- */
     init() {
+      const today = $('#today-chip');
+      if (today) today.textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
       this.initSeason();
       this.initTheme();
       Object.entries(this.views).forEach(([name, v]) => { if (v.bind) v.bind(this.section(name)); });
@@ -106,6 +108,8 @@
         if (on && !initial) b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
       });
       TABS.forEach((t) => { this.section(t).hidden = t !== tab; });
+      const label = document.querySelector(`.tab[data-tab="${tab}"] span`);
+      if (label) $('#page-title').textContent = label.textContent;
       if (!fromHash && location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);
       this.renderActive();
     },
@@ -113,8 +117,8 @@
     tabKeys(e) {
       const i = TABS.indexOf(this.tab);
       let n = null;
-      if (e.key === 'ArrowRight') n = (i + 1) % TABS.length;
-      else if (e.key === 'ArrowLeft') n = (i - 1 + TABS.length) % TABS.length;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % TABS.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + TABS.length) % TABS.length;
       else if (e.key === 'Home') n = 0;
       else if (e.key === 'End') n = TABS.length - 1;
       if (n === null) return;

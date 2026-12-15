@@ -28,7 +28,11 @@ Não precisa instalar nem compilar nada.
 | **Comparador** | Dois clubes lado a lado: posição, pontos, V/E/D, gols, saldo, aproveitamento, cartões, últimos 5 jogos, desempenho em casa e fora, pontos por rodada e confronto direto (temporada atual e anterior) |
 | **Desempenho** | Até 3 clubes: evolução da posição (com faixas G4/Z4) e da pontuação, sequência atual, maiores séries, melhor e pior posição, e todos os resultados em ordem |
 
-Também inclui: seletor de temporada (2021 até a atual), tema escuro (padrão) e claro, layout responsivo, navegação por teclado nas abas, preferências salvas no `localStorage` (aba, temporada, filtros, clubes do comparador e do desempenho, tema) e cliques que levam de um clube a qualquer ranking ou tabela da aba Desempenho.
+Também inclui: seletor de temporada (2021 até a atual), tema claro (padrão) e escuro, layout responsivo, navegação por teclado nas abas, preferências salvas no `localStorage` (aba, temporada, filtros, clubes do comparador e do desempenho, tema) e cliques que levam de um clube a qualquer ranking ou tabela da aba Desempenho.
+
+## Visual
+
+Estilo de **Matheus Mongarde** ([ZapFlow OS](https://github.com/matheusmongarde/zapflow), licença MIT, ver `assets/css/LICENSE-ZapFlow.txt`): base preta, branca e cinza, menu lateral flutuante, cartões muito arredondados, fonte Plus Jakarta Sans e um único acento coral para progresso e jogos ao vivo. Ícones do [Lucide](https://lucide.dev) (ISC, ver `assets/img/LICENSE-lucide.txt`). Capturas em `docs/redesign/`.
 
 ## Dados
 
