@@ -1,4 +1,6 @@
-# Brasileirão Série A · Painel
+# BRstats
+
+**Brasileirão Série A, rodada a rodada.**
 
 Dashboard do Campeonato Brasileiro Série A feito em **HTML, CSS e JavaScript puro** (sem frameworks), com dados reais e atualização automática.
 
@@ -33,6 +35,14 @@ Também inclui: seletor de temporada (2021 até a atual), tema claro (padrão) e
 ## Visual
 
 Estilo de **Matheus Mongarde** ([ZapFlow OS](https://github.com/matheusmongarde/zapflow), licença MIT, ver `assets/css/LICENSE-ZapFlow.txt`): base preta, branca e cinza, menu lateral flutuante, cartões muito arredondados, fonte Plus Jakarta Sans e um único acento coral para progresso e jogos ao vivo. Ícones do [Lucide](https://lucide.dev) (ISC, ver `assets/img/LICENSE-lucide.txt`). Capturas em `docs/redesign/`.
+
+## Marca
+
+O símbolo é um "B" montado com as linhas de uma tabela: três linhas inteiras e duas divididas em mandante e visitante. A barra coral é o jogo ao vivo. O nome se escreve **BRstats**, com "BR" em peso 800 e "stats" em peso 500, na Plus Jakarta Sans.
+
+- `assets/img/marca/`: símbolo e logos (horizontal e vertical) em SVG. O sufixo diz onde usar: `claro` e `escuro` para fundos claros e escuros, `preto` e `branco` para impressão em uma cor.
+- `assets/img/favicon.svg`, `apple-touch-icon.png` e `compartilhamento.png`: ícone da aba, ícone do celular e prévia do link.
+- Sobre coral, o texto é sempre preto (`#111318`). Branco sobre coral não tem contraste suficiente para texto pequeno.
 
 ## Dados
 
@@ -76,7 +86,10 @@ brasileirao-dashboard/
 │   │   ├── visao-geral.js     # aba Visão geral
 │   │   └── script.js          # controlador: abas, carregamento, atualização, erros, tema
 │   └── img/
-│       └── favicon.svg
+│       ├── favicon.svg
+│       ├── apple-touch-icon.png
+│       ├── compartilhamento.png  # prévia do link
+│       └── marca/                # símbolo e logos em SVG
 └── README.md
 ```
 
